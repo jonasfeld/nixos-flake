@@ -64,6 +64,7 @@ in {
     nixdiff = runInNix "git diff";
     nixgit = "${lib.getExe pkgs.lazygit} -p ${home-path}/nixos";
     nxs = "nix-shell --run zsh";
+    nv = "nvim .";
     knecht = "nxs ${../../../shells/matheknecht.nix}";
     run = "${pkgs.writeShellScript "run" "$* &> /dev/null & disown"}";
     silent = "${pkgs.writeShellScript "silent" "$* &> /dev/null"}";
