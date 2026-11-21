@@ -43,7 +43,6 @@
     # firefox
     thunderbird
     spotify
-    keepassxc
     onedrive
 
     ## pain.

@@ -9,6 +9,28 @@
   # wallpaper is set by awww, not hyprpaper
   stylix.targets.hyprland.hyprpaper.enable = false;
 
+  # polkit auth agent (needed e.g. for KeePassXC quick unlock)
+  services.hyprpolkitagent.enable = true;
+
+  # hyprtoolkit theme (used by hyprpolkitagent); no stylix target for it
+  xdg.configFile."hypr/hyprtoolkit.conf".text = with theme.scheme.palette; let
+    c = hex: "rgb(${lib.removePrefix "#" hex})";
+  in ''
+    background = ${c base00}
+    base = ${c base01}
+    alternate_base = ${c base02}
+    text = ${c base05}
+    bright_text = ${c base07}
+    accent = ${c base0E}
+    accent_secondary = ${c base0D}
+    font_family_monospace = JetBrainsMono Nerd Font
+    icon_theme = Papirus-${
+      if theme.scheme.variant == "dark"
+      then "Dark"
+      else "Light"
+    }
+  '';
+
   services.swaync = {
     enable = true;
     # stylix borders both .notification.<urgency> and the nested .notification-content
