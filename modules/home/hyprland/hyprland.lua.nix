@@ -126,18 +126,19 @@ in
     ---- WORKSPACE RULES ----
     -------------------------
 
-    hl.workspace_rule({ workspace = "1", default = true, monitor = "0" })
-    for i = 2, 10 do
-        hl.workspace_rule({ workspace = tostring(i), monitor = "0" })
+    -- monitor IDs in rules only feed r~N binds (Resolver.cpp resolves via configString);
+    -- default-ws selection matches names only, hence the monitor.added switch below.
+    for m = 0, 2 do
+        for i = m * 10 + 1, m * 10 + 10 do
+            hl.workspace_rule({ workspace = tostring(i), monitor = tostring(m) })
+        end
     end
-    hl.workspace_rule({ workspace = "11", default = true, monitor = "1" })
-    for i = 12, 20 do
-        hl.workspace_rule({ workspace = tostring(i), monitor = "1" })
-    end
-    hl.workspace_rule({ workspace = "21", default = true, monitor = "2" })
-    for i = 22, 30 do
-        hl.workspace_rule({ workspace = tostring(i), monitor = "2" })
-    end
+
+    -- fires after hyprland picked a default ws, also for monitors present at login.
+    hl.on("monitor.added", function(mon)
+        hl.dispatch(hl.dsp.focus({ monitor = mon }))
+        hl.dispatch(hl.dsp.focus({ workspace = tostring(mon.id * 10 + 1) }))
+    end)
 
 
     ------------------------
