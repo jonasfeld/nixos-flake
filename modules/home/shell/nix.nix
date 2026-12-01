@@ -1,7 +1,7 @@
 {pkgs, ...}: let
   home-path = "/home/jonasfeld";
 in {
-  home.packages = with pkgs; [nix-output-monitor];
+  home.packages = with pkgs; [rom];
   programs = {
     nh = {
       enable = true;
